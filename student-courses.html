@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكورسات - CodeMaster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="CodeMaster Logo">
+                </div>
+                <div class="logo-text">EcoCode</div>
+            </div>
+            
+            <div class="nav-links">
+                <span id="studentName" class="badge student">
+                    <i class="fas fa-user-graduate"></i> 
+                    <span id="studentNameText">طالب</span>
+                </span>
+                <a href="assignments.html" class="nav-link">
+                    <i class="fas fa-tasks"></i> الواجبات
+                </a>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container dashboard-container">
+        <h1><i class="fas fa-graduation-cap"></i> كروساتي التعليمية</h1>
+        
+        <div class="code-tag" style="margin: 20px 0;">
+            <span style="color: #7ee2b8;">//</span> 
+            <span style="color: var(--text-secondary);">ابدأ رحلتك البرمجية معنا</span>
+        </div>
+        
+        <div id="coursesContainer" class="courses-grid">
+            <!-- الكورسات تظهر هنا -->
+        </div>
+        
+        <div id="noCoursesMessage" style="text-align: center; padding: 50px; display: none;">
+            <i class="fas fa-book-open" style="font-size: 60px; color: var(--card-border); margin-bottom: 20px;"></i>
+            <h3 style="color: var(--text-secondary);">لا توجد كورسات مسجلة</h3>
+            <p style="color: var(--card-border);">تواصل مع الأدمن لتسجيلك في كورس</p>
+        </div>
+    </div>
+    
+    <!-- Modal لعرض الفيديوهات -->
+    <div id="videosModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-video"></i> محاضرات الكورس</h2>
+            <div id="videosList"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/student.js" defer></script>
+</body>
+</html>

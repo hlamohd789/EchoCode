@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - CodeMaster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="CodeMaster Logo">
+                </div>
+                <div class="logo-text">EcoCode</div>
+            </div>
+            
+            <div class="nav-links">
+                <span id="adminName" class="badge admin"><i class="fas fa-crown"></i> أدمن</span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container dashboard-container">
+        <h1><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h1>
+        
+        <!-- إرشادات للمدرس -->
+        <div class="help-box" style="background: rgba(14, 165, 233, 0.1); padding: 20px; border-radius: var(--radius); margin: 20px 0; border-right: 4px solid var(--secondary);">
+            <h3 style="color: var(--secondary); margin-bottom: 15px;">
+                <i class="fas fa-chalkboard-teacher"></i> إرشادات للمدرس
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">
+                        <i class="fas fa-video"></i> إضافة فيديو:
+                    </h4>
+                    <ol style="color: var(--text-secondary); font-size: 14px; padding-right: 15px;">
+                        <li>ارفع الفيديو على Google Drive</li>
+                        <li>مشاركة → Anyone with the link</li>
+                        <li>غيّر /view إلى /preview في الرابط</li>
+                        <li>انسخ الرابط وأضفه هنا</li>
+                    </ol>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <h4 style="color: var(--accent); margin-bottom: 10px;">
+                        <i class="fas fa-tasks"></i> إضافة واجب:
+                    </h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">
+                        فقط حدد الكورس وأضف عنوان ووصف الواجب. الطلاب سيرفعون الواجبات على Drive.
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                    <h4 style="color: var(--warning); margin-bottom: 10px;">
+                        <i class="fas fa-user-plus"></i> إضافة طالب:
+                    </h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">
+                        سيتم إنشاء حساب للطالب تلقائياً. يمكنه تسجيل الدخول فوراً.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-plus-circle"></i>
+            <h2>إضافة كورس جديد</h2>
+        </div>
+        
+        <div class="course-card">
+            <form id="addCourseForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseTitle">عنوان الكورس</label>
+                        <input type="text" id="courseTitle" required placeholder="مثال: تعليم JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDescription">وصف الكورس</label>
+                        <textarea id="courseDescription" required placeholder="وصف مختصر للكورس..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-save"></i> إضافة الكورس
+                </button>
+            </form>
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-book"></i>
+            <h2>الكورسات الحالية</h2>
+        </div>
+        
+        <div id="coursesList" class="courses-grid">
+            <!-- الكورسات تظهر هنا -->
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-video"></i>
+            <h2>إضافة محاضرة فيديو</h2>
+        </div>
+        
+        <div class="course-card">
+            <form id="addVideoForm">
+                <div class="form-group">
+                    <label for="videoCourseSelect">اختر الكورس</label>
+                    <select id="videoCourseSelect" required>
+                        <option value="">اختر كورس...</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="videoTitle">عنوان المحاضرة</label>
+                        <input type="text" id="videoTitle" required placeholder="مثال: أساسيات JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label for="videoDescription">وصف المحاضرة</label>
+                        <textarea id="videoDescription" required placeholder="شرح الدروس في هذه المحاضرة..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoDriveUrl"><i class="fab fa-google-drive"></i> رابط Google Drive للفيديو</label>
+                    <input type="url" id="videoDriveUrl" required placeholder="https://drive.google.com/file/d/.../preview">
+                    
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px; margin-top: 10px;">
+                        <p style="color: var(--accent); font-size: 13px; margin-bottom: 5px;">
+                            <i class="fas fa-lightbulb"></i> <strong>ملاحظة هامة:</strong>
+                        </p>
+                        <ul style="color: var(--text-secondary); font-size: 12px; padding-right: 15px; margin: 0;">
+                            <li>تأكد من تغيير <code>/view</code> إلى <code>/preview</code> في الرابط</li>
+                            <li>مثال: <code style="color: var(--primary);">.../file/d/ABC123/<strong>preview</strong></code></li>
+                            <li>وإلا لن يعمل الفيديو في الموقع</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-video"></i> إضافة المحاضرة
+                </button>
+            </form>
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-tasks"></i>
+            <h2>إضافة واجب</h2>
+        </div>
+        
+        <div class="course-card">
+            <form id="addAssignmentForm">
+                <div class="form-group">
+                    <label for="assignmentCourseSelect">اختر الكورس</label>
+                    <select id="assignmentCourseSelect" required>
+                        <option value="">اختر كورس...</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="assignmentTitle">عنوان الواجب</label>
+                        <input type="text" id="assignmentTitle" required placeholder="مثال: واجب الدوال في JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">موعد التسليم</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="assignmentDescription">وصف الواجب</label>
+                    <textarea id="assignmentDescription" required placeholder="تعليمات الواجب والمطلوب من الطالب..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-tasks"></i> إضافة الواجب
+                </button>
+            </form>
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-user-plus"></i>
+            <h2>إضافة طالب جديد</h2>
+        </div>
+        
+        <div class="course-card">
+            <form id="addStudentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentNameInput">اسم الطالب</label>
+                        <input type="text" id="studentNameInput" required placeholder="الاسم الكامل للطالب">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">البريد الإلكتروني</label>
+                        <input type="email" id="studentEmail" required placeholder="example@gmail.com">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentPassword">كلمة المرور</label>
+                        <input type="password" id="studentPassword" required placeholder="كلمة مرور قوية">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentCoursesSelect">الكورسات المسجلة</label>
+                        <select id="studentCoursesSelect" multiple style="height: 120px;">
+                            <option value="">اختر كورس...</option>
+                        </select>
+                        <small style="color: var(--text-secondary);">اضغط Ctrl لاختيار أكثر من كورس</small>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-user-plus"></i> إضافة الطالب
+                </button>
+            </form>
+        </div>
+        
+        <div class="section-title">
+            <i class="fas fa-file-upload"></i>
+            <h2>تسليمات الطلاب</h2>
+        </div>
+        
+        <div class="course-card">
+            <div class="form-group">
+                <label for="submissionAssignmentSelect">اختر الواجب</label>
+                <select id="submissionAssignmentSelect">
+                    <option value="">اختر واجب...</option>
+                </select>
+            </div>
+            
+            <div id="submissionsTable" style="margin-top: 20px;">
+                <p style="color: var(--text-secondary); text-align: center;">
+                    اختر واجباً لعرض تسليمات الطلاب
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal لعرض الفيديوهات -->
+    <div id="videosModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-video"></i> محاضرات الكورس</h2>
+            <div id="videosList"></div>
+        </div>
+    </div>
+    
+    <!-- Modal لعرض الواجبات -->
+    <div id="assignmentsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-tasks"></i> واجبات الكورس</h2>
+            <div id="assignmentsList"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/admin.js" defer></script>
+</body>
+</html>

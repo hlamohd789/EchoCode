@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الواجبات - CodeMaster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="CodeMaster Logo">
+                </div>
+                <div class="logo-text">EcoCode</div>
+            </div>
+            
+            <div class="nav-links">
+                <span id="studentName" class="badge student">
+                    <i class="fas fa-user-graduate"></i> 
+                    <span id="studentNameText">طالب</span>
+                </span>
+                <a href="student-courses.html" class="nav-link">
+                    <i class="fas fa-book"></i> الكورسات
+                </a>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container dashboard-container">
+        <h1><i class="fas fa-tasks"></i> الواجبات المطلوبة</h1>
+        
+        <div class="code-tag" style="margin: 20px 0;">
+            <span style="color: #7ee2b8;">//</span> 
+            <span style="color: var(--text-secondary);">سلم واجباتك في الموعد المحدد</span>
+        </div>
+        
+        <!-- إرشادات للمستخدم -->
+        <div class="help-box" style="background: rgba(99, 102, 241, 0.1); padding: 15px; border-radius: var(--radius); margin: 20px 0; border-right: 4px solid var(--primary);">
+            <h4 style="color: var(--primary); margin-bottom: 10px;">
+                <i class="fas fa-info-circle"></i> تعليمات هامة:
+            </h4>
+            <p style="color: var(--text-secondary); margin-bottom: 10px;">
+                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                جميع الواجبات ترفع على <strong>Google Drive</strong>
+            </p>
+            <p style="color: var(--text-secondary); font-size: 14px;">
+                <i class="fas fa-share-alt"></i> كيفية المشاركة: Drive → مشاركة → Anyone with the link → انسخ الرابط
+            </p>
+        </div>
+        
+        <div id="assignmentsContainer">
+            <!-- الواجبات تظهر هنا -->
+        </div>
+        
+        <div id="noAssignmentsMessage" style="text-align: center; padding: 50px; display: none;">
+            <i class="fas fa-clipboard-check" style="font-size: 60px; color: var(--card-border); margin-bottom: 20px;"></i>
+            <h3 style="color: var(--text-secondary);">لا توجد واجبات حالياً</h3>
+            <p style="color: var(--card-border);">راجع المدرس لمزيد من المعلومات</p>
+        </div>
+        
+        <div class="section-title" style="margin-top: 50px;">
+            <i class="fas fa-file-upload"></i>
+            <h2>تسليم واجب جديد</h2>
+        </div>
+        
+        <div class="submission-form">
+            <form id="submitAssignmentForm">
+                <div class="form-group">
+                    <label for="assignmentSelect"><i class="fas fa-tasks"></i> اختر الواجب</label>
+                    <select id="assignmentSelect" required>
+                        <option value="">اختر واجب...</option>
+                    </select>
+                </div>
+                
+                <!-- 🔧 التعديل هنا: رابط بدل رفع ملف -->
+                <div class="form-group">
+                    <label for="driveUrl"><i class="fab fa-google-drive"></i> رابط Google Drive للواجب</label>
+                    <input type="url" id="driveUrl" required 
+                           placeholder="https://drive.google.com/file/d/...">
+                    
+                    <!-- إرشادات صغيرة -->
+                    <div style="background: rgba(14, 165, 233, 0.1); padding: 10px; border-radius: 8px; margin-top: 10px;">
+                        <p style="color: var(--secondary); font-size: 13px; margin-bottom: 5px;">
+                            <i class="fas fa-lightbulb"></i> <strong>كيف تحصل على الرابط:</strong>
+                        </p>
+                        <ol style="color: var(--text-secondary); font-size: 12px; padding-right: 15px; margin: 0;">
+                            <li>ارفع ملفك على <a href="https://drive.google.com" target="_blank" style="color: var(--secondary);">Google Drive</a></li>
+                            <li>انقر بزر الماوس الأيمن → <strong>مشاركة</strong></li>
+                            <li>اختر <strong>Anyone with the link</strong> → <strong>Viewer</strong></li>
+                            <li>انسخ الرابط وألصقه هنا</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane"></i> تسليم الواجب
+                </button>
+            </form>
+        </div>
+        
+        <div class="section-title" style="margin-top: 50px;">
+            <i class="fas fa-history"></i>
+            <h2>واجباتي المسلمة</h2>
+        </div>
+        
+        <div id="mySubmissions" class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الواجب</th>
+                        <th>تاريخ التسليم</th>
+                        <th>رابط الواجب</th>
+                        <th>الدرجة</th>
+                    </tr>
+                </thead>
+                <tbody id="submissionsBody">
+                    <!-- التسليمات تظهر هنا -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/assignments.js" defer></script>
+</body>
+</html>
